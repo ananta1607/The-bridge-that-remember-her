@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bridge That Remembered Her</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0e0e0e;
+            color: #f5f5f5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        #background-music {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(30, 0, 50, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(200, 100, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        #background-music audio {
+            width: auto;
+            max-width: 200px;
+        }
+
+        .music-toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 240px;
+            z-index: 1000;
+            background: rgba(200, 100, 255, 0.7);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(200, 100, 255, 0.4);
+        }
+
+        .music-toggle-btn:hover {
+            background: rgba(200, 100, 255, 0.9);
+            box-shadow: 0 0 30px rgba(200, 100, 255, 0.6);
+            transform: scale(1.05);
+        }
+
+        .music-toggle-btn:active {
+            transform: scale(0.98);
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        /* Cover Section */
+        #cover {
+            position: relative;
+            background: linear-gradient(135deg, #1a0033 0%, #0e0e0e 100%);
+            justify-content: flex-start;
+            padding-top: 80px;
+        }
+
+        #cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('cover.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(200, 100, 255, 0.5);
+            color: #e0c3ff;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #b0b0ff;
+            margin-bottom: 60px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        #cover-image {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(200, 100, 255, 0.4);
+            margin-bottom: 40px;
+        }
+
+        /* Story Section */
+        #story {
+            background: linear-gradient(135deg, #0e0e0e 0%, #1a0033 100%);
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            text-shadow: 0 0 15px rgba(176, 176, 255, 0.5);
+            color: #b0b0ff;
+            letter-spacing: 1px;
+        }
+
+        #story p {
+            max-width: 700px;
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            line-height: 2;
+        }
+
+        /* Characters Section */
+        #characters {
+            background: linear-gradient(135deg, #1a0033 0%, #0e0e0e 100%);
+        }
+
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .character-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(30, 0, 50, 0.6);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(200, 100, 255, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .character-card:hover {
+            border-color: rgba(200, 100, 255, 0.8);
+            box-shadow: 0 0 30px rgba(200, 100, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .character-card img {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(200, 100, 255, 0.3);
+        }
+
+        .character-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #e0c3ff;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .character-description {
+            font-size: 0.95rem;
+            color: #d0d0d0;
+            text-align: center;
+        }
+
+        /* Audio Section */
+        #audio {
+            background: linear-gradient(135deg, #0e0e0e 0%, #1a0033 100%);
+        }
+
+        .audio-container {
+            background: rgba(30, 0, 50, 0.6);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid rgba(200, 100, 255, 0.3);
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        audio {
+            width: 100%;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background-color: rgba(200, 100, 255, 0.2);
+        }
+
+        audio::-webkit-media-controls-time-remaining-display {
+            color: #f5f5f5;
+        }
+
+        .audio-note {
+            font-size: 1rem;
+            color: #b0b0ff;
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 40px 15px;
+            }
+
+            .characters-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .character-card img {
+                width: 150px;
+                height: 150px;
+            }
+
+            .audio-container {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            section {
+                min-height: auto;
+                padding: 30px 15px;
+            }
+
+            #story p {
+                font-size: 1rem;
+            }
+
+            .character-name {
+                font-size: 1.2rem;
+            }
+
+            .character-description {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Music Toggle Button -->
+    <button class="music-toggle-btn" id="musicToggle" onclick="toggleMusic()">🎵 Music: ON</button>
+
+    <!-- Background Music -->
+    <div id="background-music">
+        <audio id="bgAudio" controls loop autoplay>
+            <source src="Background music.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <!-- Cover Section -->
+    <section id="cover">
+        <h1>THE BRIDGE THAT REMEMBERED HER</h1>
+        <p class="subtitle">A visual narrative story</p>
+        <img id="cover-image" src="castel.jpeg" alt="Cover image for the story">
+    </section>
+
+    <!-- Story Section -->
+    <section id="story">
+        <h2>Story</h2>
+        <p>
+            The Bridge That Remembered Her — a tale woven through time and memory. Once, there stood a bridge of ancient stone that had witnessed countless souls cross its weathered path. Among them was Liora Eldrin, a soul caught between worlds, searching for the truth of her own existence. She carried fragments of memories that didn't quite belong to her, echoes of a life lived by another. The River Fairy, guardian of the flowing waters beneath, knew secrets that the bridge had kept hidden for centuries. She emerged from the mist to guide Liora through the labyrinth of her own mind. The Bridge itself became more than stone and mortar — it transformed into a silent witness, a guardian of promises made and broken, of love lost to the ravages of time. As Liora journeyed across its expanse, she discovered that memories are not chains but threads connecting us to something greater. The River Fairy's truths flowed like water, ever-changing yet eternal. And the Bridge, patient and enduring, remembered not just moments, but the essence of those who crossed it. In the end, Liora learned that the bridge between past and present is love itself, and that sometimes, being remembered is the greatest magic of all.
+        </p>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters">
+        <h2>Characters</h2>
+        <div class="characters-grid">
+            <div class="character-card">
+                <img src="Liora.jpeg" alt="Liora">
+                <div class="character-name">Liora</div>
+                <p class="character-description">A gentle yet resilient soul bound to memories and light.</p>
+            </div>
+            <div class="character-card">
+                <img src="River fairy.jpeg" alt="River Fairy">
+                <div class="character-name">River Fairy</div>
+                <p class="character-description">A mystical guardian of flowing waters and forgotten truths.</p>
+            </div>
+            <div class="character-card">
+                <img src="Eldrin.jpeg" alt="Eldrin">
+                <div class="character-name">Eldrin</div>
+                <p class="character-description">A silent witness that remembers promises and loss.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio Narration Section -->
+    <section id="audio">
+        <h2>Audio Narration</h2>
+        <div class="audio-container">
+            <audio controls>
+                <source src="Audio book.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <p class="audio-note">Use headphones for best experience.</p>
+        </div>
+    </section>
+</body>
+</html>
+
+<script>
+    function toggleMusic() {
+        const bgAudio = document.getElementById('bgAudio');
+        const musicToggle = document.getElementById('musicToggle');
+        
+        if (bgAudio.paused) {
+            bgAudio.play();
+            musicToggle.textContent = '🎵 Music: ON';
+            musicToggle.style.background = 'rgba(200, 100, 255, 0.7)';
+        } else {
+            bgAudio.pause();
+            musicToggle.textContent = '🔇 Music: OFF';
+            musicToggle.style.background = 'rgba(100, 100, 100, 0.7)';
+        }
+    }
+</script>
